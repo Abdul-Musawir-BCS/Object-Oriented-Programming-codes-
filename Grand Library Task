@@ -1,0 +1,157 @@
+#include<iostream>
+#include<string>
+using namespace std;
+
+class readingMaterial
+{
+	protected:
+		string title;
+		string author;
+		int ID;
+		
+	public:
+		readingMaterial(string t, string a, int id)
+		{
+			title = t;
+			author = a;
+			ID = id;
+		}
+		
+		virtual void display()
+		{
+			
+		}
+}; 
+
+
+class Book : public readingMaterial
+{
+	private:
+		int pagesNumber;
+		string genre;
+	public:
+		Book(string t, string a, int id, int p, string g): readingMaterial(t, a, id)
+		{
+			pagesNumber = p;
+			genre = g;
+		}
+	void display() override
+		{
+			cout<<"----------------------------------------"<<endl;
+			cout<<"Title  : "<<title<<endl;
+			cout<<"Author : "<<author<<endl;
+			cout<<"ID     : "<<ID<<endl;
+			cout<<"Pages  : "<<pagesNumber<<endl;
+			cout<<"Genre  : "<<genre<<endl;
+			cout<<"----------------------------------------"<<endl;
+		}
+};
+
+class Magazine : public readingMaterial
+{
+	private:
+		int issueNumber;
+		string publicationMonth;
+	public:
+		Magazine(string t, string a, int id, int issueNumber, string publicationMonth): readingMaterial(t, a, id)
+		{
+			this->issueNumber = issueNumber;
+			this->publicationMonth = publicationMonth;
+		}
+		
+	void display() override
+		{
+			cout<<"----------------------------------------"<<endl;
+			cout<<"Title             : "<<title<<endl;
+			cout<<"Author            : "<<author<<endl;
+			cout<<"ID                : "<<ID<<endl;
+			cout<<"Issue number      : "<<issueNumber<<endl;
+			cout<<"Publication month : "<<publicationMonth<<endl;
+			cout<<"----------------------------------------"<<endl;
+		}
+};
+
+class audioBook : public readingMaterial
+{
+	private:
+		int duration;
+		string narratorName;
+	public:
+		audioBook(string t, string a, int id, int duration, string narratorName): readingMaterial(t, a, id)
+		{
+			this->duration = duration;
+			this->narratorName = narratorName;
+		}
+		
+	void display() override
+		{
+			cout<<"----------------------------------------"<<endl;
+			cout<<"Title          : "<<title<<endl;
+			cout<<"Author         : "<<author<<endl;
+			cout<<"ID             : "<<ID<<endl;
+			cout<<"Narrator Name  : "<<narratorName<<endl;
+			cout<<"Duration       : "<<duration<<" (minutes)"<<endl;
+			cout<<"----------------------------------------"<<endl;
+		}
+};
+
+int main()
+{
+	int idNumber = 100;
+	string a,b,c;
+	int x;
+	
+	cout<<"Enter book title : ";
+	cin>>a;
+	cout<<"Enter book Author: ";
+	cin>>b;
+	cout<<"Enter book Pages : ";
+	cin>>x;
+	cout<<"Enter book genre : ";
+	cin>>c;
+	
+	Book b1(a, b,idNumber,x,c);
+	idNumber++;
+	Book b2("Dragons", "Alfred", idNumber, 250, "Medival");
+	idNumber++;
+	
+	cout<<"Enter Magazine title : ";
+	cin>>a;
+	cout<<"Enter Magazine Author: ";
+	cin>>b;
+	cout<<"Enter Magazine Issue number : ";
+	cin>>x;
+	cout<<"Enter Magazine Publication month : ";
+	cin>>c;
+	
+	Magazine m1(a, b,idNumber,x,c);
+	idNumber++;
+	Magazine m2("Dragons", "Alfred", idNumber, 23, "Medival");
+	idNumber++;
+	
+	cout<<"Enter audio title : ";
+	cin>>a;
+	cout<<"Enter audio Author: ";
+	cin>>b;
+	cout<<"Enter narrator name : ";
+	cin>>c;
+	cout<<"Enter Duration(minutes) : ";
+	cin>>x;
+	
+	audioBook a1(a, b,idNumber,x,c);
+	idNumber++;
+	audioBook a2("Dragons", "Alfred", idNumber, 120, "Medival");
+	idNumber++;
+	
+	b1.display();
+	b2.display();
+	
+	m1.display();
+	m2.display();
+	
+	a1.display();
+	a2.display();
+	
+	
+	return 0;
+}
