@@ -1,0 +1,61 @@
+#include<iostream>
+#include<string>
+using namespace std;
+
+class delivery
+{
+	public:
+		
+		void displayInfo(int id, double price, string name)
+		{ 
+			cout<<"\nID    : "<<id<<endl;
+			cout<<"Price : "<<price<<endl;
+			cout<<"Name  : "<<name<<endl;
+		}
+};
+
+class expDelivery : public delivery
+{
+	public:
+		using delivery :: displayInfo;
+			
+		void displayInfo(int id, double price, string name, string priority)
+		{
+			cout<<"\nID       : "<<id<<endl;
+			cout<<"Price    : "<<price<<endl;
+			cout<<"Name     : "<<name<<endl;
+			cout<<"Priority : "<<priority<<endl;
+		}
+};
+
+int main()
+{
+	int id = 100;
+	double p;
+	string n,p1;
+	char ch;
+	
+	
+	cout<<"enter name: ";
+	cin>>n;
+	cout<<"enter price: ";
+	cin>>p;
+	
+	cout<<"enter priority level? [Y/N]";
+	cin>>ch;
+	
+	expDelivery d1;
+	
+	if(ch == 'Y' || ch == 'y')
+	{
+		cout<<"enter priority level: ";
+		cin>>p1;
+		
+		
+		d1.displayInfo(id, p, n, p1);
+	}
+	else
+	{
+		d1.displayInfo(id, p, n);
+	}
+}
