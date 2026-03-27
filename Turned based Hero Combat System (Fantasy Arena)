@@ -1,0 +1,361 @@
+#include<iostream>
+#include <cstdlib>
+using namespace std;
+
+class hero
+{
+	protected:
+		string name, heroType;
+		double powerLevel;
+		int expPoints, level;
+	public:
+    double healthPoints;
+		hero(string n, string ht,double hp,double pl, int exp, int lvl)
+		{
+			name = n;
+			heroType = ht;
+			healthPoints = hp;
+			powerLevel = pl;
+			expPoints = exp;
+			level = lvl;
+		}
+		
+		virtual int attack() = 0;
+		virtual void defend(int damage) = 0;
+        virtual void displayStatus() = 0;
+
+        void levelUp(int expGained)
+        {
+            expPoints = expPoints + expGained;
+            static int expNeeded = 50;
+            if(expPoints >= expNeeded)
+            {
+                level++;
+                powerLevel = powerLevel + 20;
+                expPoints = expPoints - expNeeded;
+                expNeeded = expNeeded + 10;
+                cout << name <<"("<< heroType <<")"<< " has leveled up!";
+            }
+        }
+		
+};
+
+class warrior : public hero
+{
+	protected:
+		string weaponName = "axe";
+		int armourStr, rageLvl;
+	public:
+		warrior(string n, string ht,double hp,double pl, int exp, int lvl, int aS, int rL): hero(n,ht,hp,pl,exp,lvl)
+		{
+			armourStr = aS;
+			rageLvl = rL;
+		}
+		
+		int attack() override
+		{
+			if(healthPoints < 40.0)
+			rageLvl = 2;
+			
+			int attackDamage = (powerLevel/2) * rageLvl;
+            return attackDamage;
+		}
+
+        void defend(int damage) override
+        {
+            if(armourStr > 0)
+            {
+                cout << name <<"("<< heroType <<")"<< " blocks the attack with armour and takes half damage!" << endl;
+                armourStr = armourStr - damage/2;
+                healthPoints = healthPoints - damage/2;
+            }
+            else
+            {
+                cout << name <<"("<< heroType <<")"<< " has no armor left and takes full damage!" << endl;
+                healthPoints = healthPoints - damage;
+            }
+            cout<<"\n";
+            displayStatus();
+
+        }
+
+        void displayStatus() override
+        {
+            cout<<"-----------------------------------------------------"<<endl;
+            cout << name <<"("<< heroType <<")\n";
+            cout << " | HP: " << healthPoints<<endl;
+            cout << " | Power: " << powerLevel << endl;
+            cout << " | Armour Strength: "<< armourStr <<endl;
+            cout << " | Rage Level: " << rageLvl << endl;
+            cout << " | Level: " << level << endl;
+            cout << " | EXP: " << expPoints << endl;
+            cout<<"-----------------------------------------------------"<<endl;
+        }
+};
+
+class mage : public hero
+{
+	protected:
+		string spellName = "fireball";
+		int manaPoints;
+		double multiplier;
+	public:
+		mage(string n, string ht,double hp,double pl, int exp, int lvl, int mp, int mult): hero(n,ht,hp,pl,exp,lvl)
+		{
+			manaPoints = mp;
+			multiplier = mult;
+		}
+
+        int attack() override
+		{
+			if(manaPoints <= 0)
+			multiplier = 0;
+			
+			int attackDamage = (powerLevel/3) * multiplier;
+            multiplier = multiplier + 0.3;
+            manaPoints = manaPoints - 10;
+			return attackDamage;
+		}
+
+        void defend(int damage) override
+        {
+            if(manaPoints <= 14)
+            {
+                cout << name <<"("<< heroType <<")"<< " has insufficient mana to cast a shield spell and takes full damage!" << endl;
+                healthPoints = healthPoints - damage;
+            }
+            else
+            {
+                cout << name <<"("<< heroType <<")"<< " casts a shield spell to reduce damage!" << endl;
+                healthPoints = healthPoints - (damage/2);
+                manaPoints = manaPoints - 15;
+            }
+
+            cout<<"\n";
+            displayStatus();
+        }
+        
+
+        void displayStatus() override
+        {
+            cout<<"-----------------------------------------------------"<<endl;
+            cout << name <<"("<< heroType <<")\n";
+            cout << " | HP: " << healthPoints<<endl;
+            cout << " | Power: " << powerLevel << endl;
+            cout << " | Mana Points: "<< manaPoints <<endl;
+            cout << " | Spell Multiplier: " << multiplier << endl;
+            cout << " | Level: " << level << endl;
+            cout << " | EXP: " << expPoints << endl;
+            cout<<"-----------------------------------------------------"<<endl;
+        }
+};
+
+class archer : public hero
+{
+	protected:
+		string bowType = "longbow";
+		int arrowAmount;
+        double agility, accuracyRate;
+	public:
+		archer(string n, string ht,double hp,double pl, int exp, int lvl, int aa, double ar, double ag): hero(n,ht,hp,pl,exp,lvl)
+		{
+			arrowAmount = aa;
+			accuracyRate = ar;
+			agility = ag;
+		}
+
+        int attack() override
+        {
+            if(arrowAmount <= 0)
+            accuracyRate = 0;
+            
+            int attackDamage = (powerLevel/3) * (accuracyRate/100.0);
+            accuracyRate = accuracyRate + 20;
+            arrowAmount = arrowAmount - 1;
+            agility = agility - 5;
+            return attackDamage;
+        }
+
+        void defend(int damage) override
+        {
+            if(agility <= 20)
+            {
+                cout << name <<"("<< heroType <<")"<< " has low agility and takes full damage!" << endl;
+                healthPoints = healthPoints - damage;
+            }
+            else
+            {
+                cout << name <<"("<< heroType <<")"<< " dodges the attack with high agility!" << endl;
+                healthPoints = healthPoints - (damage/3);
+                agility = agility - 10;
+            }
+            cout<<"\n";
+            displayStatus();
+        }
+        void displayStatus() override
+        {
+            cout<<"-----------------------------------------------------"<<endl;    
+            cout << name <<"("<< heroType <<")\n";
+            cout << " | HP: " << healthPoints<<endl;
+            cout << " | Power: " << powerLevel << endl;
+            cout << " | Arrow Amount: "<< arrowAmount <<endl;
+            cout << " | Accuracy Rate: " << accuracyRate << "%" << endl;
+            cout << " | Agility: " << agility << endl;
+            cout << " | Level: " << level << endl;
+            cout << " | EXP: " << expPoints << endl;
+            cout<<"-----------------------------------------------------"<<endl;
+        }   
+};
+
+//------------------------------------------------------------------------------------------------
+class BossMonster {
+private:
+    string name;
+    int attackPower;
+    int defensePower;
+
+public:
+    int health;
+    // Constructor
+    BossMonster(string n, int hp, int atk, int def) {
+        name = n;
+        health = hp;
+        attackPower = atk;
+        defensePower = def;
+    }
+
+    // Attack function
+    int attack() {
+        return attackPower;
+    }
+
+    // Defend function
+    void defend(int incomingDamage) {
+        int reducedDamage = incomingDamage - defensePower;
+
+        if (reducedDamage < 0)
+            reducedDamage = 0;
+
+        health -= reducedDamage;
+
+        cout << name << " defends! Damage reduced to "
+             << reducedDamage << ". Remaining health: "
+             << health << endl;
+    }
+    void displayStatus() 
+	{
+		cout<<"-----------------------------------------------------"<<endl;
+        cout << "Boss Monster: " << name << endl;
+        cout << "Health: " << health << endl;
+        cout << "Attack Power: " << attackPower << endl;
+        cout << "Defense Power: " << defensePower << endl;
+        cout << "Level: 14"<< endl;
+		cout<<"-----------------------------------------------------"<<endl;
+    }
+
+};
+//------------------------------------------------------------------------------------------------
+
+
+int main()
+{
+	warrior w1("Diablo", "Warrior", 100.0, 80.0,0, 1, 40, 1);
+	mage m1("Merlin", "Mage", 100.0, 60.0, 0, 1, 100, 1.0);
+	archer a1("Legolas", "Archer", 100.0, 50.0, 0, 1, 20, 70, 50.0);
+
+    BossMonster boss("Giant Dragon", 300, 20, 10);
+
+    cout << "Initial Status:\n";
+    w1.displayStatus(); 
+    m1.displayStatus();
+    a1.displayStatus();
+    boss.displayStatus();
+    system("pause");
+
+    cout << "\nCombat Begins!\n";
+    int round = 1;
+    do{
+        cout<< "\nRound " << round << " Begins!\n";
+        int choice,op;
+        cout<<"choose your hero to attack: 1. warrior 2. mage 3. archer\n";
+        cin>> choice;
+        switch (choice)
+        {        
+            case 1:
+            cout<<"\nWarrior attacked the boss!\n";
+            boss.defend(w1.attack());
+            w1.levelUp(20);
+            break;
+            case 2:
+            cout<<"Mage's turn, choose ur option: 1. attack  2. heal:- ";
+			cin>>op;
+			if(op%2 == 0)
+			{
+				cout<<"Mage healed allies! all allies health +20";
+				w1.healthPoints += 20;
+				m1.healthPoints += 20;
+				a1.healthPoints += 20;
+			}
+			else
+			{
+				cout<<"\nMage attacked the boss!\n";
+				boss.defend(m1.attack());
+            	m1.levelUp(20);
+			}
+            break;
+            case 3:
+            cout<<"\nArcher attacked the boss!\n";
+            boss.defend(a1.attack());
+            a1.levelUp(20);
+            break;
+            default:
+            cout<<"\nInvalid choice! skipping turn.\n";
+            break;
+        }
+
+        cout<<"\nBoss Current Status:\n";
+        boss.displayStatus();
+        system("pause");
+        cout<<"\nBoss's turn to attack!\n";
+        cout<<"\nBoss attacks all heroes!\n";
+        w1.defend(boss.attack());
+        m1.defend(boss.attack());
+        a1.defend(boss.attack());
+        system("pause");
+
+        cout<<"\nHeroes Current Status:\n";
+        w1.displayStatus();
+        m1.displayStatus();
+        a1.displayStatus();
+        system("pause");
+        round++;
+        cout<<"end of round "<< round-1 <<endl;
+
+        if(boss.health <= 0)
+        {
+            cout<<"\nHeroes win! The boss has been defeated!\n";
+            break;
+        }
+        else if(w1.healthPoints <= 0 && m1.healthPoints <= 0 && a1.healthPoints <= 0)
+        {
+            cout<<"\nBoss wins! All heroes have been defeated!\n";
+            break;
+        }
+
+    } while(boss.health > 0 && (w1.healthPoints > 0 || m1.healthPoints > 0 || a1.healthPoints > 0));
+
+    cout<<"\nCombat Ends!\n";
+    char ch;
+    cout<<"play again? [y/n]";
+    cin>>ch;
+
+    if(ch == 'y' || ch == 'Y')
+    {
+        main();
+    }
+    else
+    {
+        cout<<"\nThanks for playing!\n";
+    }
+
+}
